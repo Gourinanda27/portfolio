@@ -1,0 +1,436 @@
+/* ===================================================
+   TOKENS
+=================================================== */
+:root{
+    --ink:        #0B1220;   /* near-black navy, hero/footer bg */
+    --paper:      #F5F7FA;   /* page background */
+    --panel:      #FFFFFF;   /* card background */
+    --blueprint:  #2454FF;   /* primary accent */
+    --cyan:       #38BDF8;   /* secondary accent / glow */
+    --signal:     #F5A623;   /* warm highlight, used sparingly */
+    --slate:      #5B6472;   /* secondary text */
+    --line:       rgba(11,18,32,0.08);
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+}
+
+::selection{
+    background:var(--blueprint);
+    color:#fff;
+}
+
+h1,h2,h3{
+    font-family:var(--font-display);
+    letter-spacing:-0.01em;
+}
+
+a{ color:inherit; }
+
+/* Eyebrow / section numbering — a real device here: sections are a
+   fixed, ordered sequence a reader scrolls through, so numbering the
+   steps genuinely helps navigation. */
+.eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blueprint);
+    margin-bottom:10px;
+}
+
+
+/* ===================================================
+   NAVIGATION
+=================================================== */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--ink);
+    color:#fff;
+    padding:18px 8%;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav .logo{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:600;
+}
+
+nav .logo .dot{
+    color:var(--signal);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.75);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .25s ease;
+}
+
+nav ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0;
+    height:2px;
+    background:var(--cyan);
+    transition:width .25s ease;
+}
+
+nav ul li a:hover{
+    color:#fff;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+
+/* ===================================================
+   HERO
+=================================================== */
+.hero{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    padding:100px 8%;
+    flex-wrap:wrap;
+    background:var(--ink);
+    color:#fff;
+    overflow:hidden;
+}
+
+/* Signature element: a faint blueprint grid behind the hero, ties
+   the CS + Design brief together as a technical-drafting motif. */
+.hero-grid{
+    position:absolute;
+    inset:0;
+    background-image:
+        linear-gradient(rgba(56,189,248,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.12) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse at 30% 40%, black 40%, transparent 78%);
+            mask-image:radial-gradient(ellipse at 30% 40%, black 40%, transparent 78%);
+}
+
+.hero-photo{
+    position:relative;
+    z-index:1;
+    padding:14px;
+}
+
+.hero-photo::before,
+.hero-photo::after{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    border:2px solid var(--cyan);
+}
+
+.hero-photo::before{
+    top:0; left:0;
+    border-right:none;
+    border-bottom:none;
+}
+
+.hero-photo::after{
+    bottom:0; right:0;
+    border-left:none;
+    border-top:none;
+}
+
+.hero-photo img{
+    display:block;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid rgba(255,255,255,0.15);
+}
+
+.hero-text{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+}
+
+.hero-text h1{
+    font-size:48px;
+    font-weight:700;
+}
+
+.hero-text h3{
+    font-weight:500;
+    color:var(--cyan);
+    margin:10px 0 18px;
+}
+
+.hero-text p{
+    color:rgba(255,255,255,0.75);
+    margin-bottom:26px;
+}
+
+.btn{
+    display:inline-block;
+    background:var(--blueprint);
+    color:#fff;
+    padding:13px 28px;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.02em;
+    transition:background .25s ease, transform .25s ease;
+}
+
+.btn:hover{
+    background:var(--cyan);
+    color:var(--ink);
+    transform:translateY(-2px);
+}
+
+
+/* ===================================================
+   SECTIONS (general)
+=================================================== */
+section{
+    padding:80px 8%;
+    max-width:1100px;
+    margin:0 auto;
+}
+
+section h2{
+    font-size:30px;
+    margin-bottom:20px;
+    color:var(--ink);
+}
+
+section > .eyebrow + h2{
+    margin-bottom:24px;
+}
+
+
+/* About */
+.lead{
+    max-width:680px;
+    color:var(--slate);
+    font-size:16.5px;
+}
+
+
+/* ===================================================
+   EDUCATION
+=================================================== */
+.box{
+    background:var(--panel);
+    padding:28px 30px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    border-left:4px solid var(--blueprint);
+    box-shadow:0 10px 24px rgba(11,18,32,0.05);
+}
+
+.box h3{
+    font-size:19px;
+    margin-bottom:6px;
+}
+
+.box p{
+    color:var(--slate);
+    font-size:14.5px;
+}
+
+.box .muted{
+    font-family:var(--font-mono);
+    font-size:13px;
+    margin-top:4px;
+    color:var(--blueprint);
+}
+
+
+/* ===================================================
+   SKILLS
+=================================================== */
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skills span{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    background:var(--panel);
+    color:var(--ink);
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:30px;
+    transition:.2s ease;
+}
+
+.skills span:hover{
+    background:var(--ink);
+    color:#fff;
+    border-color:var(--ink);
+    transform:translateY(-3px);
+}
+
+
+/* ===================================================
+   PROJECTS
+=================================================== */
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:22px;
+}
+
+.project-box{
+    position:relative;
+    background:var(--panel);
+    padding:26px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.project-box:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 30px rgba(11,18,32,0.08);
+}
+
+.project-tag{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:rgba(36,84,255,0.1);
+    color:var(--blueprint);
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:14px;
+}
+
+.project-box h3{
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.project-box p{
+    color:var(--slate);
+    font-size:14.5px;
+}
+
+
+/* ===================================================
+   CONTACT
+=================================================== */
+#contact{
+    text-align:center;
+}
+
+#contact h2{
+    text-align:center;
+}
+
+.contact-grid{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--slate);
+}
+
+
+/* ===================================================
+   FOOTER
+=================================================== */
+footer{
+    background:var(--ink);
+    color:rgba(255,255,255,0.6);
+    text-align:center;
+    padding:26px;
+    font-size:13px;
+}
+
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:14px;
+        padding:18px 6%;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:16px 22px;
+    }
+
+    .hero{
+        text-align:center;
+        padding:70px 6%;
+        gap:36px;
+    }
+
+    .hero-text h1{
+        font-size:36px;
+    }
+
+    section{
+        padding:60px 6%;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+    *{
+        transition:none !important;
+    }
+}
